@@ -5,9 +5,10 @@ function updateAnimationSteps() {
     section.classList.remove(
       "title-teaser", "dance-motivation", "baselines", "world-model",
       "jepa-rescue", "latent-jepa", "dataset", "inference", "music-jepa", "training-flow", "results", "comparison",
-      "step-0", "step-1", "step-2", "step-3", "step-4", "step-5"
+      "step-0", "step-1", "step-2", "step-3", "step-4", "step-5", "inference-zoomed"
     );
     section.classList.add(name);
+    section.classList.toggle("inference-zoomed", Boolean(section.querySelector(".inference-zoom-trigger.visible")));
     for (let i = 0; i <= steps; i += 1) {
       section.classList.add(`step-${i}`);
     }

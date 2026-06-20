@@ -80,8 +80,12 @@
               <p>Even trained humans struggle to align rhythm, intention, and full-body control in real time.</p>
             </article>
           </div>
-          <div class="ai-question fragment" data-fragment-index="1">Can AI models learn to do it?</div>
         </div>
+      </section>
+
+      <section class="full-video-slide">
+        <video src="assets/videos/slides/mozaic_gt_slide_2.mp4" autoplay muted loop playsinline></video>
+        <div class="ai-question video-question">Can AI models learn to do it?</div>
       </section>
 
       <section class="jepa-rescue-slide" data-anim="jepa-rescue">
@@ -97,11 +101,11 @@
             </article>
             <div class="rescue-plus fragment" data-fragment-index="0">+</div>
             <article class="rescue-node pose-state fragment" data-fragment-index="0">
-              <svg class="mini-skeleton" viewBox="0 0 180 260" aria-hidden="true">
-                <use href="#skeleton-shape"></use>
-              </svg>
+              <div class="pose-state-video">
+                <video src="assets/edge_smpl2d_front.mp4" autoplay muted loop playsinline></video>
+              </div>
               <h3>Position as state</h3>
-              <p>\(s_t\): the current 3D body configuration</p>
+              <p>\(s_t\): Sequence of 3D body poses</p>
             </article>
             <div class="rescue-arrow fragment" data-fragment-index="2">Embed</div>
             <article class="rescue-node motion-embedding fragment" data-fragment-index="2">
@@ -224,6 +228,7 @@
       <section class="inference-slide" data-anim="inference">
         <h2>Inference: Autoregressive Music Rollout</h2>
         <div class="inference-board">
+          <span class="inference-zoom-trigger fragment" data-fragment-index="3" aria-hidden="true"></span>
           <div class="inference-chain">
             <div class="inference-state-card">
               <img src="assets/latent_motion_current.png" alt="Current motion context">
@@ -250,7 +255,22 @@
               </svg>
               <span>\(a_t\)</span>
             </div>
-            <div class="inference-action action-two fragment" data-fragment-index="3">
+          </div>
+          <div class="inference-decoder fragment" data-fragment-index="2">
+            <div class="decoder-block">\(d_{\psi}\)</div>
+            <div class="decoder-output">
+              <img src="assets/latent_motion_future.png" alt="Decoded motion rollout">
+              <span>\(\hat{s}_{t+1}\)</span>
+            </div>
+          </div>
+          <div class="inference-duplicate" aria-hidden="true">
+            <div class="duplicate-chain">
+              <div class="eb-predictor">\(g_{\phi}\)</div>
+              <div class="eb-arrow"></div>
+              <div class="eb-repr predicted predicted-state">\(\hat{z}_{t+2}\)</div>
+            </div>
+            <div class="duplicate-decoder-arrow" aria-hidden="true"></div>
+            <div class="inference-action duplicate-action">
               <svg class="music-action-icon" viewBox="0 0 96 96" aria-hidden="true">
                 <path class="music-staff-lines" d="M14 31H82M14 40H82M14 49H82M14 58H82M14 67H82"></path>
                 <path class="music-stem" d="M39 55V28M65 45V22"></path>
@@ -261,56 +281,53 @@
               </svg>
               <span>\(a_{t+1}\)</span>
             </div>
-          </div>
-          <div class="inference-unroll fragment" data-fragment-index="3">
-            <div class="eb-repr predicted predicted-state">\(\hat{z}_{t+1}\)</div>
-            <div class="eb-arrow"></div>
-            <div class="eb-encoder">\(f_{\theta}\)</div>
-            <div class="eb-arrow"></div>
-            <div class="eb-predictor">\(g_{\phi}\)</div>
-            <div class="eb-arrow"></div>
-            <div class="eb-repr predicted predicted-state">\(\hat{z}_{t+2}\)</div>
-          </div>
-          <div class="action-feed feed-one fragment" data-fragment-index="1" aria-hidden="true"></div>
-          <div class="action-feed feed-two fragment" data-fragment-index="3" aria-hidden="true"></div>
-          <div class="feedback-loop fragment" data-fragment-index="3" aria-hidden="true"></div>
-          <div class="inference-decoder fragment" data-fragment-index="2">
-            <div class="decoder-block">\(d_{\psi}\)</div>
-            <div class="decoder-output">
-              <img src="assets/latent_motion_future.png" alt="Decoded motion rollout">
-              <span>\(\hat{s}_{t+1}\)</span>
+            <div class="duplicate-decoder">
+              <div class="decoder-block">\(d_{\psi}\)</div>
+              <div class="decoder-output">
+                <img src="assets/latent_motion_future.png" alt="">
+                <span>\(\hat{s}_{t+2}\)</span>
+              </div>
             </div>
           </div>
-          <div class="inference-takeaway fragment" data-fragment-index="3">
-            decode for motion space; re-encode and continue the latent rollout with the next music action
+          <div class="inference-duplicate duplicate-third" aria-hidden="true">
+            <div class="duplicate-chain">
+              <div class="eb-predictor">\(g_{\phi}\)</div>
+              <div class="eb-arrow"></div>
+              <div class="eb-repr predicted predicted-state">\(\hat{z}_{t+3}\)</div>
+            </div>
+            <div class="duplicate-decoder-arrow" aria-hidden="true"></div>
+            <div class="inference-action duplicate-action">
+              <svg class="music-action-icon" viewBox="0 0 96 96" aria-hidden="true">
+                <path class="music-staff-lines" d="M14 31H82M14 40H82M14 49H82M14 58H82M14 67H82"></path>
+                <path class="music-stem" d="M39 55V28M65 45V22"></path>
+                <path class="music-beam" d="M39 28L65 22"></path>
+                <ellipse class="music-notehead" cx="32" cy="56" rx="9" ry="6" transform="rotate(-18 32 56)"></ellipse>
+                <ellipse class="music-notehead accent" cx="58" cy="46" rx="9" ry="6" transform="rotate(-18 58 46)">
+                </ellipse>
+              </svg>
+              <span>\(a_{t+2}\)</span>
+            </div>
+            <div class="duplicate-decoder">
+              <div class="decoder-block">\(d_{\psi}\)</div>
+              <div class="decoder-output">
+                <img src="assets/latent_motion_future.png" alt="">
+                <span>\(\hat{s}_{t+3}\)</span>
+              </div>
+            </div>
           </div>
+          <div class="rollout-ellipsis" aria-hidden="true">...</div>
         </div>
       </section>
-      <section class="baselines-slide" data-anim="baselines">
-        <h2>Where Existing Methods Put the Modeling Burden</h2>
-        <div class="baseline-layout">
-          <div class="edge-panel">
-            <img src="assets/edge_cover.png" alt="EDGE cover with editable dance generation examples">
-            <h3>EDGE-style diffusion</h3>
-            <p>Strong music-conditioned generation, editing, and denoising in motion space.</p>
-          </div>
-          <div class="method-stack">
-            <article class="method-row">
-              <strong>Direct pose prediction</strong>
-              <span>fast but tends to blur or drift over long horizons</span>
-            </article>
-            <article class="method-row fragment">
-              <strong>Motion diffusion</strong>
-              <span>expressive samples, but generation is iterative and reconstruction-heavy</span>
-            </article>
-            <article class="method-row fragment proposed">
-              <strong>Music-JEPA world model</strong>
-              <span>learn predictive latent dynamics: what future body state does this music imply?</span>
-            </article>
-          </div>
+      <section class="full-video-slide pred-video-slide">
+        <video class="pred-best-video" src="assets/videos/slides/best_pred_slide_8.mp4" autoplay muted loop
+          playsinline></video>
+        <div class="pred-best-labels" aria-hidden="true">
+          <span>Prediction</span>
+          <span>Ground-Truth</span>
         </div>
+        <video class="pred-mosaic-video fragment" data-fragment-index="0"
+          src="assets/videos/slides/mozaic_pred_gt_slide_8.mp4" autoplay muted loop playsinline></video>
       </section>
-
       <section class="comparison-slide" data-anim="comparison">
         <h2>Comparison and Takeaway</h2>
         <table class="comparison-table">
