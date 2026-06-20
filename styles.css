@@ -466,15 +466,28 @@ body {
 }
 
 @keyframes motivation-wave {
-  0%, 100% { transform: scaleY(0.5); }
-  25%      { transform: scaleY(1); }
-  50%      { transform: scaleY(0.66); }
-  75%      { transform: scaleY(1.18); }
+
+  0%,
+  100% {
+    transform: scaleY(0.5);
+  }
+
+  25% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(0.66);
+  }
+
+  75% {
+    transform: scaleY(1.18);
+  }
 }
 
 /* Subtle color variant for the motivation strip */
 .motivation-lead .wave-strip i {
-  background: linear-gradient(180deg, rgba(49,179,153,0.95), rgba(46,116,215,0.95));
+  background: linear-gradient(180deg, rgba(49, 179, 153, 0.95), rgba(46, 116, 215, 0.95));
 }
 
 .reveal .slides section.full-video-slide {
@@ -522,10 +535,10 @@ body {
 
 .pred-video-slide:has(.pred-mosaic-video.visible) .pred-best-video {
   left: -60px;
-  top: -10px;
+  top: -20px;
   z-index: 3;
-  width: 27.4%;
-  height: 27.4%;
+  width: 37%;
+  height: 37%;
   transform: none;
 }
 

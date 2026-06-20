@@ -17,7 +17,7 @@ function updateAnimationSteps() {
 
 function restartVisibleVideos() {
   document.querySelectorAll(".present video").forEach((video) => {
-    video.play().catch(() => {});
+    video.play().catch(() => { });
   });
 }
 
